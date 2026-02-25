@@ -1,46 +1,159 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator</title>
-</head>
-<body>
-    <div class="container">
-        <div class="calc">
-            <h1 id="input"></h1>
-            <div>
-                <button>C</button>
-                <button><</button>
-                <button>%</button>
-                <button>/</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>45-Day DSA Planner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <h1>45-Day DSA Planner</h1>
+        <p>
+          Plan your daily DSA targets, track completion, preserve logic notes,
+          and download a complete revision pack whenever you want.
+        </p>
+      </header>
+
+      <section class="panel grid-two">
+        <article class="card">
+          <h2>Add Study Entry</h2>
+          <form id="planner-form">
+            <label>
+              Day (1-45)
+              <input type="number" id="day" min="1" max="45" required />
+            </label>
+
+            <label>
+              Category
+              <select id="category" required>
+                <option value="">Select a topic</option>
+                <option>Array</option>
+                <option>String</option>
+                <option>Linked List</option>
+                <option>Stack</option>
+                <option>Queue</option>
+                <option>Hashing</option>
+                <option>Recursion</option>
+                <option>Backtracking</option>
+                <option>Binary Search</option>
+                <option>Sorting</option>
+                <option>Heap / Priority Queue</option>
+                <option>Greedy</option>
+                <option>Sliding Window</option>
+                <option>Two Pointers</option>
+                <option>Bit Manipulation</option>
+                <option>Trees</option>
+                <option>BST</option>
+                <option>Graph</option>
+                <option>Trie</option>
+                <option>Dynamic Programming</option>
+                <option>Segment Tree</option>
+                <option>Math</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label id="custom-category-wrap" class="hidden">
+              Custom Category
+              <input
+                type="text"
+                id="custom-category"
+                placeholder="e.g. Monotonic Stack"
+              />
+            </label>
+
+            <label>
+              Problem / Topic
+              <input
+                type="text"
+                id="problem"
+                placeholder="e.g. Binary Search on Answer"
+                required
+              />
+            </label>
+
+            <label>
+              Algorithm Used
+              <input
+                type="text"
+                id="algorithm"
+                placeholder="e.g. Binary Search"
+                required
+              />
+            </label>
+
+            <label>
+              Technique Used
+              <input
+                type="text"
+                id="technique"
+                placeholder="e.g. Two pointers / DP / Greedy"
+                required
+              />
+            </label>
+
+            <label>
+              Logic Notes
+              <textarea
+                id="logic"
+                rows="5"
+                placeholder="Write your thought process, edge cases, and optimizations"
+                required
+              ></textarea>
+            </label>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="completed" />
+              Mark as completed
+            </label>
+
+            <button type="submit" class="btn-primary">Save Entry</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2>Progress</h2>
+          <div class="stats">
+            <p><strong id="completed-count">0</strong> / 45 days completed</p>
+            <div class="progress-track">
+              <div id="progress-bar"></div>
             </div>
-            <div>
-                <button>7</button>
-                <button>8</button>
-                <button>9</button>
-                <button>.</button>
-            </div>
-            <div>
-                <button>4</button>
-                <button>5</button>
-                <button>6</button>
-                <button>-</button>
-            </div>
-            <div>
-                <button>1</button>
-                <button>2</button>
-                <button>3</button>
-                <button>+</button>
-            </div>
-            <div>
-                <button>0</button>
-                <button>00</button>
-                <button>.</button>
-                <button>=</button>
-            </div>
+          </div>
+
+          <div class="download-row">
+            <button id="download-notes" class="btn-secondary" type="button">
+              Download Notes + Techniques (.md)
+            </button>
+          </div>
+
+          <h3>Revision Bank (All Notes in One Place)</h3>
+          <pre id="revision-bank" class="revision-bank"></pre>
+
+          <h3>Saved Plan</h3>
+          <div id="entries" class="entries"></div>
+        </article>
+      </section>
+    </main>
+
+    <template id="entry-template">
+      <article class="entry">
+        <div class="entry-head">
+          <h4 class="entry-title"></h4>
+          <label class="checkbox-row inline">
+            <input type="checkbox" class="entry-completed" /> Completed
+          </label>
         </div>
-    </div>
-    
-</body>
+        <p><strong>Category:</strong> <span class="entry-category"></span></p>
+        <p><strong>Algorithm:</strong> <span class="entry-algo"></span></p>
+        <p><strong>Technique:</strong> <span class="entry-technique"></span></p>
+        <p><strong>Logic Notes:</strong></p>
+        <p class="entry-logic"></p>
+        <button class="btn-danger entry-delete">Delete</button>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
 </html>
